@@ -1,0 +1,6 @@
+@BACKENDHU_HostAddress = http://localhost:5001
+
+GET {{BACKENDHU_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
