@@ -1,0 +1,54 @@
+/* Estilos globales del shell de la app (encapsulados en app-root) */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f7f7fb;
+  color: #1f2937; /* gris 800 */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+}
+
+/* Contenedor central (úsalo si envuelves el router-outlet) */
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Cabecera simple opcional */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Navegación simple (si agregas links en el header) */
+.app-nav a {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #374151;
+}
+.app-nav a.active,
+.app-nav a:hover {
+  background: #e5e7eb;
+}
+
+/* Caja blanca reutilizable */
+.container {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}

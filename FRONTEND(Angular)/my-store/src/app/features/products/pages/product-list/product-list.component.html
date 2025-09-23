@@ -1,0 +1,44 @@
+<h2>Productos</h2>
+
+<div class="toolbar">
+  <button (click)="add()">+ Nuevo</button>
+  <div class="spacer"></div>
+  <label>
+    Tamaño:
+    <select [value]="size" (change)="changeSize($event.target.value)">
+      <option>5</option>
+      <option>10</option>
+      <option>20</option>
+    </select>
+  </label>
+</div>
+
+<div *ngIf="loading">Cargando...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table class="full" *ngIf="!loading && !error">
+  <thead>
+    <tr>
+      <th *ngFor="let c of displayed">{{ c | titlecase }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of data">
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.price | number:'1.2-2' }}</td>
+      <td>{{ p.stock }}</td>
+      <td>{{ p.active ? 'Sí' : 'No' }}</td>
+      <td>
+        <button (click)="edit(p)">Editar</button>
+        <button class="danger" (click)="remove(p)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="paginador" *ngIf="totalPages">
+  <button (click)="prev()" [disabled]="page===1">Anterior</button>
+  <span>Página {{page}} / {{totalPages}} ({{total}} items)</span>
+  <button (click)="next()" [disabled]="page>=totalPages">Siguiente</button>
+</div>

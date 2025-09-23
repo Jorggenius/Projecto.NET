@@ -1,0 +1,7 @@
+.full { width: 100%; border-collapse: collapse; }
+.full th, .full td { border: 1px solid #ddd; padding: 6px 8px; }
+.toolbar { display:flex; align-items:center; gap:12px; margin:8px 0; }
+.toolbar .spacer { flex:1; }
+.paginador { margin-top: 8px; display:flex; gap:12px; align-items:center; }
+button.danger { color:#c00; }
+.error { color:#c00; margin:6px 0; }
